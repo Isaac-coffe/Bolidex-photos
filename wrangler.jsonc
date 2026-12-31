@@ -1,0 +1,10 @@
+{
+  // Réglages lus par Cloudflare : mettre en ligne le dossier « site », sans aucun programme. (Claude, IA)
+  "name": "bolidex-photos",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./site",
+    "not_found_handling": "404-page"
+  }
+}

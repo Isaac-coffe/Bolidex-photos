@@ -1,4 +1,4 @@
-# Réglages lus par Cloudflare Pages. (Claude, IA)
+# Réglages lus par Cloudflare. (Claude, IA)
 # Le jeu est à une autre adresse : il faut l'autoriser à lire les photos, pour les garder hors ligne.
 /images/*
   Access-Control-Allow-Origin: *
