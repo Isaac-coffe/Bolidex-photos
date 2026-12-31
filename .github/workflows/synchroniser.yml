@@ -1,0 +1,26 @@
+# Copie les photos nouvelles ou remplacées de Bolidex vers ce dépôt, toutes les heures. Provisoire, tant que les
+# robots de Bolidex rangent encore leurs photos là-bas. (Isaac Coffe et Claude, IA)
+name: Copier les nouvelles photos
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: synchroniser
+jobs:
+  copier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/synchroniser.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Enregistrer
+        run: |
+          git add -A -- site etat.json
+          git diff --cached --quiet && exit 0
+          git -c user.name="Claude (IA)" -c user.email=noreply@anthropic.com commit -q -m "Nouvelles photos copiées de Bolidex — Claude (IA)"
+          git push origin HEAD:main
